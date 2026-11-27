@@ -813,7 +813,7 @@ B.erased=()=>{
   for(let i=0;i<n;i++){const r=7+Math.random()*16,a=Math.random()*6.283,y=(Math.random()-.5)*10;sd.push([r,a,y,.05+Math.random()*.1]);const c=pal[i%pal.length];col.set([c.r,c.g,c.b],i*3);}
   const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(p,3));ge.setAttribute('color',new THREE.BufferAttribute(col,3));
   const dust=new THREE.Points(ge,new THREE.PointsMaterial({size:.09,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));g.add(dust);
-  const seal=textSprite('?',{font:'600 italic 260px "Cormorant Garamond"',size:3.4,color:'#ff6b7d',glow:'#ff2040',opacity:0});seal.position.set(0,0,.6);g.add(seal);
+  const seal=textSprite('Q',{font:'600 italic 260px "Cormorant Garamond"',size:3.4,color:'#ff6b7d',glow:'#ff2040',opacity:0});seal.position.set(0,0,.6);g.add(seal);
   const yes=textSprite('I\nM\nN\nE\nK\nR\nO\nS',{font:'600 110px "JetBrains Mono"',size:6.4,lh:118,color:'#d9ffe9',glow:'#5ee6a8',opacity:0});yes.position.set(0,0,.6);g.add(yes);
   let beat=0;
   return {g,cams:[{p:V(0,1,22),l:V(0,0,0)},{p:V(0,0,13),l:V(0,0,0)},{p:V(0,0,10),l:V(0,0,0)},{p:V(6,5,30),l:V(0,0,0)}],
