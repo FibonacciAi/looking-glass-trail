@@ -113,8 +113,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--safe-t);z-ind
 .chip{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid currentColor}
 .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .st-verified{color:var(--st-verified)} .st-documented{color:var(--st-documented)} .st-arith{color:var(--st-arith)} .st-reading{color:var(--st-reading)} .st-open{color:var(--st-open)}
-#src{font:500 12.5px var(--sans);color:var(--dim);text-decoration:underline;text-underline-offset:3px}
-#src:hover{color:var(--ink)}
+#src,#src2{font:500 12.5px var(--sans);color:var(--dim);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;display:inline-block;touch-action:manipulation;pointer-events:auto}
+#src:hover,#src2:hover{color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:8px}
 
 /* dock: prev / position / next always present; extras sit to the left */
@@ -225,7 +225,7 @@ body.is-title #card{
   <div id="kicker"></div>
   <p id="head"></p>
   <p id="sub"></p>
-  <div class="meta"><span id="chip" class="chip"></span><a id="src" target="_blank" rel="noopener"></a></div>
+  <div class="meta"><span id="chip" class="chip"></span><a id="src" target="_blank" rel="noopener" hidden></a><a id="src2" target="_blank" rel="noopener" hidden></a></div>
 </section>
 
 <div id="ctl">
@@ -303,7 +303,14 @@ const CH=[
   {h:'Two lines are base64. They decode to “Power to the Players” and “Keep looking.”',s:'BASE and 64 are spelled out on either side, in case you missed it.',st:'verified'},
   {h:'The July version ends with one more base64 line: “Konami code.”',s:'↑ ↑ ↓ ↓ ← → ← → B A',st:'verified',src:['July secrets.txt (IPFS)','https://ipfs.filebase.io/ipfs/Qmb74W13FVsp4BFTJVeSxK7viNhPVKse72ay2Si52AKrhw/secrets.txt']},
   {h:'J = 10, M = 13, O = 15. JMO adds up to 38.',s:'A = 1 through Z = 26.',st:'arith'},
-  {h:'Stack 1 + 2 + … + 38 and you get a triangle of 741 dots.',s:'38 × 39 ÷ 2 = 741. Anyone can reproduce it. No game text says to do it.',st:'arith'},
+  {h:'Stack 1 + 2 + … + 38 and you get a triangle of 741 dots.',s:'38 × 39 ÷ 2 = 741. Six dates a year add up to 38 too (month + day): 07/31, 08/30, 09/29, 10/28, 11/27 and 12/26.',st:'arith'},
+  {h:'Aug 30, 2020: Roaring Kitty posts his Ryan Cohen thread. Aug 30, 2022: Puzzle Gang asks how Q:222 is going.',s:'Two years apart to the day, both on a 38-date. The 2022 post asked players where they lived so the daily puzzle drops could be timed.',st:'documented',src:['Puzzle Gang’s post','https://x.com/ThePuzzleGang/status/1564762972983070726'],src2:['The Cohen thread','https://x.com/TheRoaringKitty/status/1300164874400563202']},
+  {h:'Nov 27, 2020 was Black Friday. Roaring Kitty posted THE SQUEEZE and GameStop Fellas.',s:'Movie-poster spoofs, the day $GME hit a 22-month high. In 2026, Nov 27 is Black Friday again.',st:'documented',src:['THE SQUEEZE post','https://x.com/TheRoaringKitty/status/1332333512087789568']},
+  {h:'That evening, 7:13 p.m.: Michael Burry defines #Stonks. 7:20 p.m.: Roaring Kitty defines #Tendies in the same words.',s:'Then he sent Burry both posters. By their post IDs, the two definitions are 420.054 seconds apart. Burry’s post is gone from X; the Wayback Machine kept it.',st:'documented',src:['Burry’s post, archived','https://web.archive.org/web/20201128001507/https://twitter.com/michaeljburry/status/1332477704004718592'],src2:['#Tendies','https://x.com/TheRoaringKitty/status/1332479465839013896']},
+  {h:'March 8, 2021: Roaring Kitty’s Mario edit. 420 lives, 69 coins, and a red power button in the item box.',s:'Turn THE SQUEEZE’s red Q upside down and you get the same red ring and stroke: a power button. Power to the Players, the line hidden in the arcade skull.',st:'verified',src:['The Mario edit','https://x.com/TheRoaringKitty/status/1368952570874654730'],src2:['THE SQUEEZE poster','https://pbs.twimg.com/media/En1mDCbXIAAwVcP.jpg']},
+  {h:'Roaring Kitty set posts to go out at exactly 4:20:00 p.m.',s:'April 16, 2021 at 4:20:00.209 and June 3, 2021 at 4:20:00.254: on the second, about 200 ms in, the fingerprint of a scheduled post. Three more land in the 4:20 p.m. minute, including the earliest post in this index: July 18, 2020, 4:20:20.',st:'verified',src:['April 16 post','https://x.com/TheRoaringKitty/status/1383153220671922177'],src2:['June 3 post','https://x.com/TheRoaringKitty/status/1400547838409457665']},
+  {h:'Dec 10, 2020, 7:41:48 p.m.: Roaring Kitty posts “$GME headquarters.”',s:'An American Chopper meme of GameStop and Ryan Cohen arguing: the omnichannel roadmap, “this isn’t dog food,” the board seat. A month later, on January 11, 2021, GameStop added Cohen to its board.',st:'verified',src:['The 7:41 post','https://x.com/TheRoaringKitty/status/1337195848921468930']},
+  {h:'Nov 27, 2025, 12:01 a.m.: Burry posts the email Keith Gill sent him in 2019.',s:'“Remember GME?” He shared Scion’s August 2019 buyback letter to GameStop’s board and Gill’s reply thanking him for it. Same two people, same date, five years apart. And the letter’s short-interest figure is dated July 31, 2019: another 38-date.',st:'documented',src:['Burry’s 2025 post','https://x.com/michaeljburry/status/1993908030430433460']},
   {h:'July 13, 2022. Glitchy promotes Q:222.',s:'A real creator link from the arcade to the puzzle, no numerology needed.',st:'documented',src:['Glitchy’s post, archived','https://web.archive.org/web/20220713200412id_/https://twitter.com/Glitchyg/status/1547310703719002112']}
  ]},
  {id:'deep',title:'From the Deep',accent:'#3fd7c8',bg:0x01060a,fog:0x01060a,root:49,beats:[
@@ -371,7 +378,7 @@ const tocHTML=CH.map((c,i)=>`<li><button type="button" data-c="${i}"><b>${String
 $('toc').innerHTML=tocHTML; $('toc2').innerHTML=tocHTML;
 $('rail').innerHTML=CH.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${c.title}"><span><i></i></span></button>`).join('');
 const strip=s=>s.replace(/<[^>]+>/g,'');
-const trHTML=CH.map((c,i)=>`<section><h3>${String(i).padStart(2,'0')} · ${c.title}</h3><ol>${c.beats.map(b=>`<li>${strip(b.h).replace(/\n/g,' / ')}<small>${b.st==='legend'?'':`[${ST[b.st][0]}] `}${b.s}${b.src?` · <a href="${b.src[1]}" target="_blank" rel="noopener">${b.src[0]}</a>`:''}</small></li>`).join('')}</ol></section>`).join('');
+const trHTML=CH.map((c,i)=>`<section><h3>${String(i).padStart(2,'0')} · ${c.title}</h3><ol>${c.beats.map(b=>`<li>${strip(b.h).replace(/\n/g,' / ')}<small>${b.st==='legend'?'':`[${ST[b.st][0]}] `}${b.s}${b.src?` · <a href="${b.src[1]}" target="_blank" rel="noopener">${b.src[0]}</a>`:''}${b.src2?` · <a href="${b.src2[1]}" target="_blank" rel="noopener">${b.src2[0]}</a>`:''}</small></li>`).join('')}</ol></section>`).join('');
 $('tr').innerHTML=trHTML;
 
 const MOBILE=matchMedia('(max-width:700px), (pointer:coarse)').matches;
@@ -555,20 +562,47 @@ B.arcade=()=>{
   tri.count=0;g.add(tri);
   const jmo=textSprite('J 10 + M 13 + O 15 = 38',{font:'600 64px "JetBrains Mono"',size:1.5,color:'#ffd166',glow:'#ff9a00',blur:14,opacity:0});jmo.position.set(TX,11.6,0);g.add(jmo);
   const big=textSprite('741',{font:'600 italic 220px "Cormorant Garamond"',size:4,color:'#fff2c9',glow:'#ffb000',opacity:0});big.position.set(TX,-12.4,0);g.add(big);
+  // the six calendar dates whose month + day = 38; today's (if any) glows
+  const nowD=new Date(),todayMD=(nowD.getMonth()+1)*100+nowD.getDate();
+  const D38=[[7,31],[8,30],[9,29],[10,28],[11,27],[12,26]];
+  const dLbl=textSprite('MONTH + DAY = 38',{font:'600 44px "JetBrains Mono"',size:.95,color:'#ffd166',opacity:0});dLbl.position.set(TX+14,4.6,0);g.add(dLbl);
+  const dates=D38.map(([m,d],i)=>{const on=m*100+d===todayMD;const s=textSprite(String(m).padStart(2,'0')+'/'+d,{font:'600 64px "JetBrains Mono"',color:on?'#ff8a6b':'#fff2c9',glow:on?'#ff3b1f':null,blur:18,opacity:0,size:on?1.55:1.3});s.userData.on=on;s.position.set(TX+14,2.8-i*1.75,0);g.add(s);return s;});
+  const capDate=(txt,i,sz=1.55)=>{const s=textSprite(txt,{font:'600 50px "JetBrains Mono"',size:sz,align:'left',color:'#fff2c9',bg:'rgba(20,6,18,.82)',lh:66,opacity:0});s.position.set(TX+15.6+s.scale.x/2,2.8-i*1.75,0);g.add(s);return s;};
+  const capAug=capDate('2020 \u00b7 Roaring Kitty: the Ryan Cohen thread\n2022 \u00b7 Puzzle Gang: \u201chows Q:222 going?\u201d',1);
+  const capNov=capDate('2020 \u00b7 Black Friday: THE SQUEEZE,\nGameStop Fellas \u00b7 $GME at a 22-month high',4);
+  const capStk=capDate('7:13:35 PM \u00b7 Burry: #Stonks\n7:20:35 PM \u00b7 Roaring Kitty: #Tendies\n420.054 seconds apart',4,2.12);
+  const capMario=capDate('Mar 8, 2021 \u00b7 Mario edit\nM \u00d7 420 lives \u00b7 69 coins',4);
+  const cap25=capDate('2025 \u00b7 12:01 AM \u00b7 Burry posts\nGill\u2019s 2019 email to him',4);
+  // horizontal middle of each date + caption block, so the camera can center on it
+  const blockMid=(cap,i)=>{const d=dates[i],left=d.position.x-d.userData.base.x*1.35/2,right=cap.position.x+cap.scale.x/2;return (left+right)/2;};
+  const mA=blockMid(capAug,1),mN=blockMid(capNov,4),mS=blockMid(capStk,4),mM=blockMid(capMario,4),m25=blockMid(cap25,4);
+  // the poster's red Q and the item-box power button: same ring and stroke, turned over
+  const qp=(()=>{const c=document.createElement('canvas');c.width=640;c.height=250;const x=c.getContext('2d');
+    x.strokeStyle='#e0262f';x.lineCap='round';x.lineWidth=24;x.shadowColor='#ff3b1f';x.shadowBlur=20;
+    x.beginPath();x.arc(110,100,58,0,Math.PI*2);x.stroke();x.beginPath();x.moveTo(110,128);x.lineTo(110,196);x.stroke();
+    x.beginPath();x.arc(530,118,58,-Math.PI/2+.62,Math.PI*1.5-.62);x.stroke();x.beginPath();x.moveTo(530,44);x.lineTo(530,112);x.stroke();
+    x.shadowBlur=0;x.fillStyle='#fff2c9';x.textAlign='center';x.textBaseline='middle';x.font='600 34px "JetBrains Mono"';x.fillText('\u2014 180\u00b0 \u2192',320,112);
+    x.font='600 27px "JetBrains Mono"';x.fillStyle='#ffd166';x.fillText('THE SQUEEZE \u00b7 Q',110,232);x.fillText('item box \u00b7 power',530,232);
+    const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,fog:false,opacity:0,toneMapped:false}));s.scale.set(7.2,7.2*250/640,1);s.visible=false;return s;})();
+  qp.position.set(capMario.position.x+.3,-1.25,0);g.add(qp);
+  const clk=textSprite('4:20:00 PM',{font:'600 italic 200px "Cormorant Garamond"',size:3.4,color:'#fff2c9',glow:'#ff9a00',blur:22,opacity:0});clk.position.set(mM,-2.3,0);g.add(clk);
+  const clkSub=textSprite('Apr 16, 2021 \u00b7 4:20:00.209\nJun 3, 2021  \u00b7 4:20:00.254\nJul 18, 2020 \u00b7 4:20:20.832',{font:'600 50px "JetBrains Mono"',size:2.12,color:'#ffd166',bg:'rgba(20,6,18,.82)',lh:66,opacity:0});clkSub.position.set(mM,-5.9,0);g.add(clkSub);
+  const clk7=textSprite('7:41 PM',{font:'600 italic 200px "Cormorant Garamond"',size:3.4,color:'#fff2c9',glow:'#ff5fd2',blur:22,opacity:0});clk7.position.set(mM,-2.3,0);g.add(clk7);
+  const clk7Sub=textSprite('Dec 10, 2020 \u00b7 7:41:48.937\n$GME headquarters',{font:'600 50px "JetBrains Mono"',size:1.55,color:'#ffd6f4',bg:'rgba(20,6,18,.82)',lh:66,opacity:0});clk7Sub.position.set(mM,-5.5,0);g.add(clk7Sub);
   const q=textSprite('Q:222',{font:'600 italic 200px "Cormorant Garamond"',size:4.2,color:'#eef0f6',glow:'#ff5fd2',opacity:0});q.position.set(16,13,-12);g.add(q);
   const C1=ctr(centers[0]),C2=ctr(centers[1].slice(0,4));
   let beat=0,triT=0,grow=0;
-  return {g,cams:[{p:V(-7,2,44),l:V(-7,0,0)},{p:V(SKX+3,1.5,17),l:V(SKX+2.5,1,0)},{p:V(C1.x-1,C1.y+1.5,11),l:V(C1.x,C1.y+.8,0)},{p:V(CP.x,CP.y+1,7.5),l:V(CP.x,CP.y+.6,0)},{p:V(C2.x,C2.y+1.2,12),l:V(C2.x,C2.y+.6,0)},{p:V(0,-8,15),l:V(0,-11.5,0)},{p:V(TX-2,9,12),l:V(TX,9,0)},{p:V(TX-5,-1,31),l:V(TX,-1.5,0)},{p:V(8,3,62),l:V(8,0,-4)}],
-    beat(b){beat=b;if(b<7){triT=0;tri.count=0;}},
+  return {g,cams:[{p:V(-7,2,44),l:V(-7,0,0)},{p:V(SKX+3,1.5,17),l:V(SKX+2.5,1,0)},{p:V(C1.x-1,C1.y+1.5,11),l:V(C1.x,C1.y+.8,0)},{p:V(CP.x,CP.y+1,7.5),l:V(CP.x,CP.y+.6,0)},{p:V(C2.x,C2.y+1.2,12),l:V(C2.x,C2.y+.6,0)},{p:V(0,-8,15),l:V(0,-11.5,0)},{p:V(TX-2,9,12),l:V(TX,9,0)},{p:V(TX-5,-1,31),l:V(TX,-1.5,0)},{p:V(mA,-.6,26),l:V(mA,-2.7,0)},{p:V(mN,-5.3,26),l:V(mN,-7.4,0)},{p:V(mS,-5.3,26),l:V(mS,-7.4,0)},{p:V(mM,-4.6,26),l:V(mM,-6.7,0)},{p:V(mM,-4.2,24),l:V(mM,-6.3,0)},{p:V(mM,-4.2,24),l:V(mM,-6.3,0)},{p:V(m25,-5.3,26),l:V(m25,-7.4,0)},{p:V(8,3,62),l:V(8,0,-4)}],
+    beat(b){beat=b;if(b<7){triT=0;tri.count=0;}else if(b>=8&&triT<1){triT=1;tri.count=741;}},
     update(t,dt){u.uT.value=t;grow=Math.min(1,grow+dt/(RM?.1:3.5));u.uGrow.value=ease(grow);
       const s=u.uShow.value;s.x=lerp(s.x,beat===2||beat===6?1:(beat>2?.35:0),.06);s.y=lerp(s.y,beat===4?1:(beat>4?.35:0),.06);s.z=lerp(s.z,beat>=2?.5:0,.04);s.w=lerp(s.w,beat===3?1:(beat>3?.45:0),.06);
       mesh.rotation.y=Math.sin(t*.25)*.12;skHolder.rotation.y=t*(RM?.05:.35);
       fadeTo(credit,beat===1?1:0,dt);if(sigPanel){sigPanel.material.opacity=lerp(sigPanel.material.opacity,beat===1?1:0,.06);sigPanel.visible=sigPanel.material.opacity>.01;}
       fadeTo(cap1,beat===2?1:0,dt);fadeTo(capPP,beat===3?1:0,dt);pr.material.opacity=lerp(pr.material.opacity,beat===3?1:0,.08);pr.rotation.z=t*.5;fadeTo(cap2,beat===4?1:0,dt);
       ks.forEach((sp,i)=>{const on=beat===5?((t*2.2)%12>i?1:.25):(beat>5?.4:0);sp.material.opacity=lerp(sp.material.opacity,on,.15);});fadeTo(kc,beat===5?1:0,dt);
-      fadeTo(jmo,beat>=6?1:0,dt);
+      fadeTo(jmo,beat>=6&&!(beat>=8&&beat<=14)?1:0,dt);
       if(beat>=7){triT=Math.min(1,triT+dt/(RM?.1:3.2));tri.count=Math.floor(ease(triT)*741);}
-      fadeTo(big,beat>=7&&triT>.95?1:0,dt);fadeTo(q,beat>=8?1:0,dt,1.5);}};
+      fadeTo(big,(beat===7||beat>=15)&&triT>.95?1:0,dt);const dOn=beat>=7&&beat<=14&&beat!==12&&beat!==13&&triT>.95;fadeTo(dLbl,dOn?.85:0,dt);dates.forEach((s,i)=>{const hl=(beat===8&&i===1)||(beat>=9&&beat<=14&&i===4);fadeTo(s,!dOn?0:beat===7?(s.userData.on?1:.8):(hl?1:.28),dt,2+i*.4);const k=hl?1.35:1,b0=s.userData.base;s.scale.x=lerp(s.scale.x,b0.x*k,.12);s.scale.y=lerp(s.scale.y,b0.y*k,.12);});fadeTo(capAug,beat===8?1:0,dt);fadeTo(capNov,beat===9?1:0,dt);fadeTo(capStk,beat===10?1:0,dt);fadeTo(capMario,beat===11?1:0,dt);fadeTo(qp,beat===11?1:0,dt);fadeTo(clk,beat===12?1:0,dt);fadeTo(clkSub,beat===12?1:0,dt);fadeTo(clk7,beat===13?1:0,dt);fadeTo(clk7Sub,beat===13?1:0,dt);fadeTo(cap25,beat===14?1:0,dt);fadeTo(q,beat>=15?1:0,dt,1.5);}};
 };
 B.deep=()=>{
   const g=new THREE.Group();
@@ -862,7 +896,7 @@ function showCard(){
     const chip=$('chip');
     if(b.st==='legend'){chip.hidden=true;$('sub').innerHTML=b.s+'<span class="legend" style="margin-top:10px;display:flex">'+legendHTML+'</span>';}
     else{chip.hidden=false;chip.className='chip '+ST[b.st][1];chip.textContent=ST[b.st][0];chip.title=STDESC[b.st];}
-    const a=$('src');if(b.src){a.hidden=false;a.textContent=b.src[0]+' ↗';a.href=b.src[1];}else a.hidden=true;
+    const a=$('src');if(b.src){a.hidden=false;a.textContent=b.src[0]+' ↗';a.href=b.src[1];}else a.hidden=true;const a2=$('src2');if(b.src2){a2.hidden=false;a2.textContent=b.src2[0]+' ↗';a2.href=b.src2[1];}else a2.hidden=true;
     card.classList.remove('out');
   },delay);
   $('where').textContent=`#${c.id}-${bi+1}`;
